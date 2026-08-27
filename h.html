@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Happy Birthday Sis!</title>
+    <link rel="icon" href="favicon.png" type="image/png">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            background-size: 400% 400%;
+            animation: gradient 8s ease infinite;
+            color: white;
+            text-align: center;
+        }
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* LOGIN BOX */
+        #loginBox {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background:url(https://funbirthdaywishes.com/wp-content/uploads/2026/05/hilarious-birthday-gifs-for-sister.gif);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+        .login-card {
+            background:url(https://www.funimada.com/assets/images/cards/big/bday-1379.gif);
+            color:red;
+            padding: 40px;
+            border-radius: 20px;
+            width: 300px;
+        }
+        .login-card input {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+        .login-card button {
+            width: 95%;
+            padding: 12px;
+            background: #ff6b9d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .error { color: red; margin-top: 10px; }
+
+        /* BIRTHDAY CONTENT - hidden at first */
+        #birthdayContent { display: none; overflow: hidden; }
+        
+        /* Balloons + Confetti same as before */
+        .balloon { position: absolute; bottom: -100px; width: 60px; height: 80px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; animation: float 6s infinite ease-in; }
+        @keyframes float { 0% { transform: translateY(0) rotate(0deg); } 100% { transform: translateY(-120vh) rotate(360deg); } }
+        .confetti { position: absolute; width: 10px; height: 10px; top: -10px; animation: fall 3s linear infinite; }
+        @keyframes fall { to { transform: translateY(100vh) rotate(720deg); } }
+        .card { position: relative; z-index: 10; margin-top: 20vh; background: rgba(0,0,0,0.3); padding: 40px; border-radius: 20px; display: inline-block; }
+        h1 { font-size: 3em; margin: 0; }
+    </style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginBox">
+    <div class="login-card">
+        <h2>🎁 WELCOME TO RIAH'S BIRTHDAY 🎁</h2>
+        <p>Enter username + password to continue</p>
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+        <button onclick="checkLogin()">Unlock</button>
+        <div class="error" id="errorMsg"></div>
+    </div>
+</div>
+
+<!-- BIRTHDAY CONTENT -->
+<div id="birthdayContent">
+    
+    <!-- Balloons -->
+    <div class="balloon" style="left: 10%; background: #ff6b9d; animation-delay: 0s;"></div>
+    <div class="balloon" style="left: 30%; background: #c44569; animation-delay: 1s;"></div>
+    <div class="balloon" style="left: 50%; background: #f8b500; animation-delay: 2s;"></div>
+    <div class="balloon" style="left: 70%; background: #00b8a9; animation-delay: 1.5s;"></div>
+    <div class="balloon" style="left: 90%; background: #ff6b9d; animation-delay: 0.5s;"></div>
+
+    <!-- Main Message -->
+    <div class="card">  
+        <nav>
+                </nav>
+        <h1>🎂 Happy Birthday Sis! 🎉</h1>
+        <h2>Celebrating you on the 28th of August</h2>
+        <p>Wishing you a day filled with love, laughter,
+            happiness and unforgettable memories.
+            May all your dreams come true.
+            Have a wonderful birthday! ❤️🎈
+            You're the best sister ever ❤️
+            On this special day, I want to celebrate not just the passing of another year but also 
+            the incredible journey you’ve undertaken. Your determination, resilience, and unwavering 
+            love for those around you make you shine like a beacon. May your birthday be filled with the
+             same radiance and joy you bring into our lives every day.
+        </p>
+    
+<script>
+    // CHANGE THESE TO WHAT YOU WANT
+    const correctUser = "sister";
+    const correctPass = "2808"; // 28th August
+
+    function checkLogin() {
+        let user = document.getElementById('username').value;
+        let pass = document.getElementById('password').value;
+        
+        if(user === correctUser && pass === correctPass) {
+            document.getElementById('loginBox').style.display = 'none';
+            document.getElementById('birthdayContent').style.display = 'block';
+            
+            // Start confetti after login
+            for(let i=0; i<50; i++){
+                let confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random()*100 + 'vw';
+                confetti.style.background = `hsl(${Math.random()*360}, 100%, 50%)`;
+                confetti.style.animationDelay = Math.random()*3 + 's';
+                document.body.appendChild(confetti);
+            }
+        } else {
+            document.getElementById('errorMsg').innerText = "Wrong username or password! Try again ❌";
+        }
+    }
+    
+    // Press Enter to login
+    document.addEventListener("keypress", function(e) {
+        if (e.key === "Enter") checkLogin();
+    });
+</script>
+
+</body>
+</html>
